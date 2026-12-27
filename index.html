@@ -3,122 +3,254 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shopee Hunter</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#20212b}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#171923;color:white;padding:25px 17px;flex-shrink:0}
-.logo{font-size:24px;font-weight:800;margin-bottom:35px}
+.sidebar{width:245px;background:#171923;color:white;padding:23px 15px;flex-shrink:0}
+.logo{font-size:23px;font-weight:900;margin:5px 0 35px}
 .logo span{color:#ff6b35}
-.menu{display:block;padding:13px;color:#b8bbc8;text-decoration:none;border-radius:8px;margin:5px 0;cursor:pointer}
-.menu.active,.menu:hover{background:#303240;color:white}
-.main{flex:1;min-width:0;padding:30px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
-.top h1{margin:0;font-size:26px}
-.country,select,input{padding:11px;border:1px solid #ddd;border-radius:8px;background:white}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{background:white;padding:20px;border-radius:12px;border:1px solid #eee}
+.menu{display:block;padding:13px 12px;color:#b8bbc8;border-radius:8px;margin:5px 0;cursor:pointer;font-size:14px}
+.menu:hover,.menu.active{background:#303240;color:white}
+.main{flex:1;min-width:0;padding:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+h1{font-size:26px;margin:0}
+h2{font-size:19px}
+p{color:#858895}
+select,input{padding:11px;border:1px solid #ddd;border-radius:8px;background:white;max-width:100%}
+button{padding:11px 16px;border:0;border-radius:8px;background:#f36b35;color:white;cursor:pointer}
+button:hover{background:#dc5524}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:white;padding:20px;border:1px solid #eee;border-radius:12px}
 .card small{color:#777}
-.number{font-size:27px;font-weight:bold;margin-top:12px}
+.number{font-size:26px;font-weight:bold;margin-top:12px}
 .orange{color:#f36b35}
-.section{margin-top:27px}
-.section h2{font-size:19px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.section{margin-top:26px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}
 .filters input{flex:1;min-width:180px}
-table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
-th,td{padding:16px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
 th{background:#fafafa;color:#777}
 .tag{background:#fff0e9;color:#e96935;padding:6px 9px;border-radius:20px}
-.notice{color:#888;font-size:12px;margin-top:12px}
-button{background:#f36b35;color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer}
-button:hover{background:#dc5524}
+.tablewrap{overflow-x:auto;border-radius:12px}
+.notice{font-size:12px;color:#888;margin-top:12px}
+.page{display:none}
+.page.active{display:block}
+.product-name{font-weight:bold}
+.favorite{background:#fff0e9;color:#e96935;padding:7px 10px}
+.empty{background:white;padding:30px;border-radius:12px;color:#777}
+.plan{border:1px solid #eee;background:white;border-radius:12px;padding:24px}
+.plan strong{font-size:25px}
+.grid-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 @media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.sidebar{width:65px;padding:15px 5px}.logo{font-size:0}.logo span{font-size:20px}.menu{font-size:0;text-align:center}.menu:first-letter{font-size:17px}.main{padding:15px}.stats{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}table{min-width:650px}.tablewrap{overflow-x:auto}}
+@media(max-width:650px){
+.sidebar{width:66px;padding:12px 5px}
+.logo{font-size:0}.logo span{font-size:17px}
+.menu{font-size:0;text-align:center;padding:15px 2px}
+.menu:first-letter{font-size:19px}
+.main{padding:15px}
+.stats{grid-template-columns:1fr 1fr}
+.grid-plans{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
 <div class="logo">SHOPEE <span>HUNTER</span></div>
-<div class="menu active">▦ &nbsp; Visão geral</div>
-<div class="menu">🔥 &nbsp; Mais vendidos</div>
-<div class="menu">📈 &nbsp; Produtos em alta</div>
-<div class="menu">🔎 &nbsp; Pesquisar produtos</div>
-<div class="menu">▤ &nbsp; Categorias</div>
-<div class="menu">📊 &nbsp; Análise de produtos</div>
-<div class="menu">♡ &nbsp; Favoritos</div>
-<div class="menu">💎 &nbsp; Planos</div>
+<div class="menu active" data-page="dashboard">▦ &nbsp; Visão geral</div>
+<div class="menu" data-page="bestsellers">🔥 &nbsp; Mais vendidos</div>
+<div class="menu" data-page="trending">📈 &nbsp; Produtos em alta</div>
+<div class="menu" data-page="search">🔎 &nbsp; Pesquisar produtos</div>
+<div class="menu" data-page="categories">▤ &nbsp; Categorias</div>
+<div class="menu" data-page="analysis">📊 &nbsp; Análise de produtos</div>
+<div class="menu" data-page="favorites">♡ &nbsp; Favoritos</div>
+<div class="menu" data-page="plans">💎 &nbsp; Planos</div>
 </aside>
 
 <main class="main">
 <div class="top">
 <div>
-<h1>Visão geral</h1>
-<p style="color:#888">Inteligência de mercado para afiliados Shopee.</p>
+<h1 id="pageTitle">Visão geral</h1>
+<p>Inteligência de mercado para afiliados Shopee.</p>
 </div>
 <select id="country">
+<option value="Todos">🌎 Todos os mercados</option>
 <option value="Brasil">🇧🇷 Brasil</option>
-<option value="Internacional">🌎 Internacional</option>
+<option value="Indonésia">🇮🇩 Indonésia</option>
+<option value="Malásia">🇲🇾 Malásia</option>
+<option value="Tailândia">🇹🇭 Tailândia</option>
+<option value="Filipinas">🇵🇭 Filipinas</option>
+<option value="Vietnã">🇻🇳 Vietnã</option>
+<option value="Singapura">🇸🇬 Singapura</option>
 </select>
 </div>
 
+<section id="dashboard" class="page active">
 <div class="stats">
-<div class="card"><small>Produtos monitorados</small><div class="number">12.580</div><small class="orange">Dados demonstrativos</small></div>
-<div class="card"><small>Vendas estimadas</small><div class="number">85,2 mil</div><small class="orange">Dados demonstrativos</small></div>
-<div class="card"><small>Oportunidades</small><div class="number">348</div><small class="orange">Dados demonstrativos</small></div>
-<div class="card"><small>Comissão potencial</small><div class="number">R$ 18,5 mil</div><small class="orange">Simulação demonstrativa</small></div>
+<div class="card"><small>Produtos demonstrativos</small><div class="number">12.580</div><small class="orange">Base ilustrativa</small></div>
+<div class="card"><small>Vendas simuladas</small><div class="number">85,2 mil</div><small class="orange">Exemplo fictício</small></div>
+<div class="card"><small>Oportunidades</small><div class="number">348</div><small class="orange">Exemplo fictício</small></div>
+<div class="card"><small>Comissão simulada</small><div class="number">R$ 18,5 mil</div><small class="orange">Exemplo fictício</small></div>
 </div>
-
 <div class="section">
-<h2>🔎 Encontrar produtos vencedores</h2>
+<h2>🔥 Produtos em destaque</h2>
+<div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Vendas</th><th>Comissão</th><th>Ação</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
+</div>
+</section>
+
+<section id="bestsellers" class="page">
+<h2>🔥 Ranking de mais vendidos</h2>
+<p>Produtos organizados pelo volume demonstrativo de vendas.</p>
+<div id="bestRows" class="tablewrap"></div>
+</section>
+
+<section id="trending" class="page">
+<h2>📈 Produtos em alta</h2>
+<p>Exemplos de produtos com indicadores simulados de tendência.</p>
+<div id="trendRows" class="tablewrap"></div>
+</section>
+
+<section id="search" class="page">
+<h2>🔎 Pesquisa avançada</h2>
+<p>Pesquise e filtre o catálogo demonstrativo.</p>
 <div class="filters">
-<input id="search" placeholder="Digite o nome do produto...">
-<select id="category">
+<input id="searchInput" placeholder="Nome do produto...">
+<select id="categoryFilter">
 <option value="">Todas as categorias</option>
-<option>Casa e cozinha</option>
 <option>Eletrônicos</option>
+<option>Casa e cozinha</option>
 <option>Beleza</option>
 <option>Moda</option>
 <option>Acessórios</option>
 </select>
-<button onclick="filterProducts()">Pesquisar</button>
+<select id="sortFilter">
+<option value="sales">Maior número de vendas</option>
+<option value="price">Menor preço</option>
+<option value="commission">Maior comissão</option>
+</select>
+<button onclick="renderSearch()">Pesquisar</button>
 </div>
-</div>
+<div id="searchRows" class="tablewrap"></div>
+</section>
 
-<div class="section">
-<h2>🔥 Produtos em destaque</h2>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Vendas</th><th>Comissão</th><th>Indicador</th></tr></thead>
-<tbody id="products">
-<tr><td>Fone Bluetooth</td><td>Eletrônicos</td><td>R$ 39,90</td><td>2.450</td><td>8%</td><td><span class="tag">Em alta</span></td></tr>
-<tr><td>Mini liquidificador</td><td>Casa e cozinha</td><td>R$ 59,90</td><td>1.890</td><td>10%</td><td><span class="tag">Destaque</span></td></tr>
-<tr><td>Kit skincare</td><td>Beleza</td><td>R$ 45,00</td><td>1.620</td><td>12%</td><td><span class="tag">Em alta</span></td></tr>
-<tr><td>Relógio digital</td><td>Acessórios</td><td>R$ 29,90</td><td>1.250</td><td>8%</td><td><span class="tag">Destaque</span></td></tr>
-<tr><td>Bolsa feminina</td><td>Moda</td><td>R$ 69,90</td><td>980</td><td>10%</td><td><span class="tag">Popular</span></td></tr>
-</tbody>
-</table>
+<section id="categories" class="page">
+<h2>▤ Categorias</h2>
+<p>Explore os produtos por segmento.</p>
+<div class="stats" id="categoryCards"></div>
+</section>
+
+<section id="analysis" class="page">
+<h2>📊 Análise de produtos</h2>
+<p>Simulação de desempenho e comissão por produto.</p>
+<div class="card">
+<label for="analysisProduct">Escolha um produto</label><br><br>
+<select id="analysisProduct"></select>
+<div id="analysisResult"></div>
 </div>
-<p class="notice">Os produtos, valores e volumes desta tela são fictícios e servem apenas para demonstrar a interface. Não representam dados reais da Shopee.</p>
+</section>
+
+<section id="favorites" class="page">
+<h2>♡ Meus favoritos</h2>
+<p>Produtos que você salvou nesta sessão.</p>
+<div id="favoriteRows" class="tablewrap"></div>
+</section>
+
+<section id="plans" class="page">
+<h2>💎 Planos Shopee Hunter</h2>
+<p>Estrutura inicial dos planos. Nenhuma cobrança está ativa.</p>
+<div class="grid-plans">
+<div class="plan"><h3>Gratuito</h3><strong>R$ 0</strong><p>Pesquisa básica</p><p>Produtos favoritos</p><p>Filtros básicos</p><button onclick="alert('Plano demonstrativo')">Plano atual</button></div>
+<div class="plan"><h3>Pro</h3><strong>R$ 29,90</strong><p>Pesquisa avançada</p><p>Análise de tendências</p><p>Relatórios</p><button onclick="alert('Assinaturas ainda não configuradas')">Conhecer plano</button></div>
+<div class="plan"><h3>Premium</h3><strong>R$ 59,90</strong><p>Recursos avançados</p><p>Mais filtros</p><p>Monitoramento</p><button onclick="alert('Assinaturas ainda não configuradas')">Conhecer plano</button></div>
 </div>
+</section>
+
+<p class="notice">ATENÇÃO: todos os produtos, vendas, preços e comissões desta versão são dados fictícios para demonstração. Não são dados reais nem oficiais da Shopee.</p>
 </main>
 </div>
+
 <script>
-const original = document.getElementById('products').innerHTML;
-function filterProducts(){
-const search=document.getElementById('search').value.toLowerCase();
-const category=document.getElementById('category').value;
-const rows=[...document.querySelectorAll('#products tr')];
-rows.forEach(row=>{
-const name=row.cells[0].textContent.toLowerCase();
-const cat=row.cells[1].textContent;
-row.style.display=(name.includes(search)&&(!category||cat===category))?'':'none';
-});
+const products=[
+{id:1,name:"Fone Bluetooth",category:"Eletrônicos",price:39.90,sales:2450,commission:8,country:"Brasil",trend:35},
+{id:2,name:"Mini liquidificador",category:"Casa e cozinha",price:59.90,sales:1890,commission:10,country:"Brasil",trend:28},
+{id:3,name:"Kit skincare",category:"Beleza",price:45,sales:1620,commission:12,country:"Brasil",trend:42},
+{id:4,name:"Relógio digital",category:"Acessórios",price:29.90,sales:1250,commission:8,country:"Brasil",trend:20},
+{id:5,name:"Bolsa feminina",category:"Moda",price:69.90,sales:980,commission:10,country:"Brasil",trend:31},
+{id:6,name:"Smartwatch",category:"Eletrônicos",price:89.90,sales:3200,commission:7,country:"Indonésia",trend:52},
+{id:7,name:"Organizador de cozinha",category:"Casa e cozinha",price:35.90,sales:2750,commission:11,country:"Malásia",trend:47},
+{id:8,name:"Sérum facial",category:"Beleza",price:22.90,sales:2150,commission:15,country:"Tailândia",trend:60},
+{id:9,name:"Mochila casual",category:"Moda",price:55.90,sales:1450,commission:9,country:"Filipinas",trend:25},
+{id:10,name:"Carregador rápido",category:"Acessórios",price:19.90,sales:2900,commission:8,country:"Vietnã",trend:44}
+];
+
+let favorites=JSON.parse(localStorage.getItem("shopeeFavorites")||"[]");
+let currentPage="dashboard";
+
+function money(v){return "R$ "+v.toFixed(2).replace(".",",")}
+function visibleProducts(){
+const c=document.getElementById("country").value;
+return products.filter(p=>c==="Todos"||p.country===c);
 }
-document.getElementById('search').addEventListener('input',filterProducts);
-document.getElementById('category').addEventListener('change',filterProducts);
+function table(items){
+if(!items.length)return "<div class='empty'>Nenhum produto encontrado.</div>";
+return "<table><thead><tr><th>Produto</th><th>Categoria</th><th>País</th><th>Preço</th><th>Vendas</th><th>Comissão</th><th>Favorito</th></tr></thead><tbody>"+
+items.map(p=>`<tr><td class="product-name">${p.name}</td><td>${p.category}</td><td>${p.country}</td><td>${money(p.price)}</td><td>${p.sales.toLocaleString("pt-BR")}</td><td>${p.commission}%</td><td><button class="favorite" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button></td></tr>`).join("")+"</tbody></table>";
+}
+function updateDashboard(){
+document.getElementById("dashboardRows").innerHTML=visibleProducts().slice().sort((a,b)=>b.sales-a.sales).slice(0,5).map(p=>`<tr><td>${p.name}</td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.sales.toLocaleString("pt-BR")}</td><td>${p.commission}%</td><td><button class="favorite" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button></td></tr>`).join("");
+}
+function renderSearch(){
+let arr=visibleProducts();
+const q=document.getElementById("searchInput").value.toLowerCase();
+const cat=document.getElementById("categoryFilter").value;
+const sort=document.getElementById("sortFilter").value;
+arr=arr.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));
+if(sort==="sales")arr.sort((a,b)=>b.sales-a.sales);
+if(sort==="price")arr.sort((a,b)=>a.price-b.price);
+if(sort==="commission")arr.sort((a,b)=>b.commission-a.commission);
+document.getElementById("searchRows").innerHTML=table(arr);
+}
+function toggleFavorite(id){
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+localStorage.setItem("shopeeFavorites",JSON.stringify(favorites));
+renderAll();
+}
+function showPage(page){
+currentPage=page;
+document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+document.querySelectorAll(".menu").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+const titles={dashboard:"Visão geral",bestsellers:"Mais vendidos",trending:"Produtos em alta",search:"Pesquisar produtos",categories:"Categorias",analysis:"Análise de produtos",favorites:"Favoritos",plans:"Planos"};
+document.getElementById("pageTitle").textContent=titles[page];
+renderAll();
+}
+function renderAll(){
+const arr=visibleProducts();
+updateDashboard();
+document.getElementById("bestRows").innerHTML=table(arr.slice().sort((a,b)=>b.sales-a.sales));
+document.getElementById("trendRows").innerHTML=table(arr.slice().sort((a,b)=>b.trend-a.trend));
+document.getElementById("favoriteRows").innerHTML=table(arr.filter(p=>favorites.includes(p.id)));
+renderSearch();
+document.getElementById("categoryCards").innerHTML=[...new Set(arr.map(p=>p.category))].map(c=>`<div class="card"><h3>${c}</h3><p>${arr.filter(p=>p.category===c).length} produtos demonstrativos</p><button onclick="document.getElementById('categoryFilter').value='${c}';showPage('search')">Pesquisar</button></div>`).join("");
+document.getElementById("analysisProduct").innerHTML=arr.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+showAnalysis();
+}
+function showAnalysis(){
+const p=products.find(x=>x.id==document.getElementById("analysisProduct").value);
+if(!p){document.getElementById("analysisResult").innerHTML="<p>Nenhum produto disponível neste mercado.</p>";return}
+const earning=p.price*p.commission/100;
+document.getElementById("analysisResult").innerHTML=`<div class="section"><h3>${p.name}</h3><p>Preço demonstrativo: ${money(p.price)}</p><p>Comissão simulada: ${p.commission}%</p><p>Ganho estimado por venda: <strong class="orange">${money(earning)}</strong></p><p>Vendas ilustrativas: ${p.sales.toLocaleString("pt-BR")}</p></div>`;
+}
+document.querySelectorAll(".menu").forEach(el=>el.addEventListener("click",()=>showPage(el.dataset.page)));
+document.getElementById("country").addEventListener("change",renderAll);
+document.getElementById("analysisProduct").addEventListener("change",showAnalysis);
+document.getElementById("searchInput").addEventListener("input",renderSearch);
+document.getElementById("categoryFilter").addEventListener("change",renderSearch);
+document.getElementById("sortFilter").addEventListener("change",renderSearch);
+renderAll();
 </script>
 </body>
 </html>
