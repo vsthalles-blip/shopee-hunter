@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopee Hunter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#20212b}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#171923;color:white;padding:25px 17px;flex-shrink:0}
+.logo{font-size:24px;font-weight:800;margin-bottom:35px}
+.logo span{color:#ff6b35}
+.menu{display:block;padding:13px;color:#b8bbc8;text-decoration:none;border-radius:8px;margin:5px 0;cursor:pointer}
+.menu.active,.menu:hover{background:#303240;color:white}
+.main{flex:1;min-width:0;padding:30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+.top h1{margin:0;font-size:26px}
+.country,select,input{padding:11px;border:1px solid #ddd;border-radius:8px;background:white}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:white;padding:20px;border-radius:12px;border:1px solid #eee}
+.card small{color:#777}
+.number{font-size:27px;font-weight:bold;margin-top:12px}
+.orange{color:#f36b35}
+.section{margin-top:27px}
+.section h2{font-size:19px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.filters input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
+th,td{padding:16px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
+th{background:#fafafa;color:#777}
+.tag{background:#fff0e9;color:#e96935;padding:6px 9px;border-radius:20px}
+.notice{color:#888;font-size:12px;margin-top:12px}
+button{background:#f36b35;color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer}
+button:hover{background:#dc5524}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{width:65px;padding:15px 5px}.logo{font-size:0}.logo span{font-size:20px}.menu{font-size:0;text-align:center}.menu:first-letter{font-size:17px}.main{padding:15px}.stats{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}table{min-width:650px}.tablewrap{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">SHOPEE <span>HUNTER</span></div>
+<div class="menu active">▦ &nbsp; Visão geral</div>
+<div class="menu">🔥 &nbsp; Mais vendidos</div>
+<div class="menu">📈 &nbsp; Produtos em alta</div>
+<div class="menu">🔎 &nbsp; Pesquisar produtos</div>
+<div class="menu">▤ &nbsp; Categorias</div>
+<div class="menu">📊 &nbsp; Análise de produtos</div>
+<div class="menu">♡ &nbsp; Favoritos</div>
+<div class="menu">💎 &nbsp; Planos</div>
+</aside>
+
+<main class="main">
+<div class="top">
+<div>
+<h1>Visão geral</h1>
+<p style="color:#888">Inteligência de mercado para afiliados Shopee.</p>
+</div>
+<select id="country">
+<option value="Brasil">🇧🇷 Brasil</option>
+<option value="Internacional">🌎 Internacional</option>
+</select>
+</div>
+
+<div class="stats">
+<div class="card"><small>Produtos monitorados</small><div class="number">12.580</div><small class="orange">Dados demonstrativos</small></div>
+<div class="card"><small>Vendas estimadas</small><div class="number">85,2 mil</div><small class="orange">Dados demonstrativos</small></div>
+<div class="card"><small>Oportunidades</small><div class="number">348</div><small class="orange">Dados demonstrativos</small></div>
+<div class="card"><small>Comissão potencial</small><div class="number">R$ 18,5 mil</div><small class="orange">Simulação demonstrativa</small></div>
+</div>
+
+<div class="section">
+<h2>🔎 Encontrar produtos vencedores</h2>
+<div class="filters">
+<input id="search" placeholder="Digite o nome do produto...">
+<select id="category">
+<option value="">Todas as categorias</option>
+<option>Casa e cozinha</option>
+<option>Eletrônicos</option>
+<option>Beleza</option>
+<option>Moda</option>
+<option>Acessórios</option>
+</select>
+<button onclick="filterProducts()">Pesquisar</button>
+</div>
+</div>
+
+<div class="section">
+<h2>🔥 Produtos em destaque</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Vendas</th><th>Comissão</th><th>Indicador</th></tr></thead>
+<tbody id="products">
+<tr><td>Fone Bluetooth</td><td>Eletrônicos</td><td>R$ 39,90</td><td>2.450</td><td>8%</td><td><span class="tag">Em alta</span></td></tr>
+<tr><td>Mini liquidificador</td><td>Casa e cozinha</td><td>R$ 59,90</td><td>1.890</td><td>10%</td><td><span class="tag">Destaque</span></td></tr>
+<tr><td>Kit skincare</td><td>Beleza</td><td>R$ 45,00</td><td>1.620</td><td>12%</td><td><span class="tag">Em alta</span></td></tr>
+<tr><td>Relógio digital</td><td>Acessórios</td><td>R$ 29,90</td><td>1.250</td><td>8%</td><td><span class="tag">Destaque</span></td></tr>
+<tr><td>Bolsa feminina</td><td>Moda</td><td>R$ 69,90</td><td>980</td><td>10%</td><td><span class="tag">Popular</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="notice">Os produtos, valores e volumes desta tela são fictícios e servem apenas para demonstrar a interface. Não representam dados reais da Shopee.</p>
+</div>
+</main>
+</div>
+<script>
+const original = document.getElementById('products').innerHTML;
+function filterProducts(){
+const search=document.getElementById('search').value.toLowerCase();
+const category=document.getElementById('category').value;
+const rows=[...document.querySelectorAll('#products tr')];
+rows.forEach(row=>{
+const name=row.cells[0].textContent.toLowerCase();
+const cat=row.cells[1].textContent;
+row.style.display=(name.includes(search)&&(!category||cat===category))?'':'none';
+});
+}
+document.getElementById('search').addEventListener('input',filterProducts);
+document.getElementById('category').addEventListener('change',filterProducts);
+</script>
+</body>
+</html>
